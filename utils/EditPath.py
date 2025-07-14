@@ -193,5 +193,5 @@ class EditPath:
             unsuccessful_operations = self.apply_operations(unsuccessful_operations, graph_sequence, target_graph=nx_graph2, plotting=plotting)
 
         # TODO: add the node operations to the graph1 and graph2
-        plot_graph(nx_graph2)
+        #plot_graph(nx_graph2) # todo: ilka: commented out bc error while trying to plot
         return graph_sequence

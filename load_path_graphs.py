@@ -83,7 +83,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     # Call main function with parsed arguments
-    path_graphs = main(
+    paths = main(
         db_name=args.db_name,
         data_dir=args.data_dir,
         start_graph_id=args.start_graph_id,

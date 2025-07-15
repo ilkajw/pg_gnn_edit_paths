@@ -118,7 +118,7 @@ class EditPath:
             # differentiate between operation types
             if op_type == 'add_node':
                 # add a node with the given value
-                last_graph.add_node(op_value, primary_label=op_value)
+                last_graph.add_node(op_value, primary_label=target_graph.nodes[op_value]['primary_label'])
                 graph_sequence.append(last_graph)
                 if plotting:
                     plot_graph_changes(graph_sequence[-1], node=op_value, type='add', title='Add Node')

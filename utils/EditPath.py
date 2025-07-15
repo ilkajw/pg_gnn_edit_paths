@@ -118,7 +118,7 @@ class EditPath:
             # differentiate between operation types
             if op_type == 'add_node':
                 # add a node with the given value
-                last_graph.add_node(op_value, primary_label=op_value)
+                last_graph.add_node(op_value, primary_label=target_graph.nodes[op_value]['primary_label'])
                 graph_sequence.append(last_graph)
                 if plotting:
                     plot_graph_changes(graph_sequence[-1], node=op_value, type='add', title='Add Node')
@@ -193,5 +193,5 @@ class EditPath:
             unsuccessful_operations = self.apply_operations(unsuccessful_operations, graph_sequence, target_graph=nx_graph2, plotting=plotting)
 
         # TODO: add the node operations to the graph1 and graph2
-        #plot_graph(nx_graph2) # todo: ilka: commented out bc error while trying to plot
+        plot_graph(nx_graph2) # todo: ilka: commented out bc error while trying to plot
         return graph_sequence

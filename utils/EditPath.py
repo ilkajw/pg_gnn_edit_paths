@@ -112,7 +112,7 @@ class EditPath:
 
     def apply_operations(self, operations_list, graph_sequence, target_graph, plotting=False):
 
-        graph_sequence[0].graph['operation'] = 'start'  # Initialize operation type for start graph
+        graph_sequence[0].graph['operation'] = 'Startgraph'  # Initialize operation type for start graph
         unsuccessful_operations = []
         for op_type, op_value in operations_list:
             # create a copy of the last graph in the sequence
@@ -122,7 +122,7 @@ class EditPath:
             if op_type == 'add_node':
                 # add a node with the given value
                 last_graph.add_node(op_value, primary_label=target_graph.nodes[op_value]['primary_label'])
-                last_graph.graph['operation'] = op_type  # Set operation graph results from as attribute
+                last_graph.graph['operation'] = "Knoteneinfügung"  # Set operation graph results from as attribute
                 graph_sequence.append(last_graph)
                 if plotting:
                     plot_graph_changes(graph_sequence[-1], node=op_value, type='add', title='Add Node')
@@ -131,7 +131,7 @@ class EditPath:
                 # remove the node with the given value (only if it degree is 0)
                 if last_graph.has_node(op_value) and last_graph.degree(op_value) == 0:
                     last_graph.remove_node(op_value)
-                    last_graph.graph['operation'] = op_type  # Set operation graph results from as attribute
+                    last_graph.graph['operation'] = "Knotenlöschung"  # Set operation graph results from as attribute
                     graph_sequence.append(last_graph)
                     if plotting:
                         plot_graph_changes(graph_sequence[-1], node=op_value, type='remove', title='Remove Node')
@@ -141,7 +141,7 @@ class EditPath:
                 # relabel the node with the given value
                 if last_graph.has_node(op_value[0]):
                     last_graph.nodes[op_value[0]]['primary_label'] = target_graph.nodes[op_value[1]]['primary_label']
-                    last_graph.graph['operation'] = op_type  # Set operation graph results from as attribute
+                    last_graph.graph['operation'] = "Knotensubstitution" # Set operation graph results from as attribute
                     graph_sequence.append(last_graph)
                     if plotting:
                         plot_graph_changes(graph_sequence[-1], node=op_value[0], type='add', title='Relabel Node')
@@ -157,7 +157,7 @@ class EditPath:
 
                 if last_graph.has_node(head_node) and last_graph.has_node(tail_node):
                     last_graph.add_edge(head_node, tail_node)
-                    last_graph.graph['operation'] = op_type  # Set operation graph results from as attribute
+                    last_graph.graph['operation'] = "Kanteneinfügung"  # Set operation graph results from as attribute
                     graph_sequence.append(last_graph)
                     if plotting:
                         plot_graph_changes(graph_sequence[-1], edge=op_value, type='add', title='Add Edge')
@@ -169,7 +169,7 @@ class EditPath:
                 # remove the edge between the two nodes with the given values
                 if last_graph.has_edge(head_node, tail_node):
                     last_graph.remove_edge(head_node, tail_node)
-                    last_graph.graph['operation'] = op_type  # Set operation graph results from as attribute
+                    last_graph.graph['operation'] = "Kantenlöschung"  # Set operation graph results from as attribute
                     graph_sequence.append(last_graph)
                     if plotting:
                         plot_graph_changes(graph_sequence[-1], edge=op_value, type='remove', title='Remove Edge')
@@ -177,7 +177,7 @@ class EditPath:
             elif op_type == 'relabel_edge':
                 if last_graph.has_edge(*op_value[0]):
                     last_graph.edges[op_value[0]]['label'] = target_graph.edges[op_value[1]]['label']
-                    last_graph.graph['operation'] = op_type  # Set operation graph results from as attribute
+                    last_graph.graph['operation'] = "Kantensubstitution"  # Set operation graph results from as attribute
                     graph_sequence.append(last_graph)
                     if plotting:
                         plot_graph_changes(graph_sequence[-1], edge=op_value[0], type='add', title='Relabel Edge')
